@@ -241,3 +241,11 @@
 /Reports/vwVoucherLedgerParticulars.sql
 /vwPartyHierarchy.sql
 /Reports/SP_CUSTOMER_ENTRY.sql
+/Reports/Kiosk/RSP_KioskDashboard_Data.sql
+/Reports/Kiosk/RSP_KioskOrders.sql
+/Reports/Kiosk/RSP_KioskSalesByHour.sql
+/Reports/Kiosk/RSP_KioskSalesDetails.sql
+/Reports/Kiosk/RSP_KioskSalesSummary.sql
+
+
+

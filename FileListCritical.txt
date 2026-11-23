@@ -130,3 +130,8 @@
 /FiscalYearUpdate.sql | 17 JUL 2026
 /NepDate1.sql | 18 JUL 2026
 /JewelleryDetail.sql | 18 JUL 2026
+/Reports/Kiosk/RSP_KioskDashboard_Data.sql | 19 JUL 2026
+/Reports/Kiosk/RSP_KioskOrders.sql | 19 JUL 2026
+/Reports/Kiosk/RSP_KioskSalesByHour.sql | 19 JUL 2026
+/Reports/Kiosk/RSP_KioskSalesDetails.sql | 19 JUL 2026
+/Reports/Kiosk/RSP_KioskSalesSummary.sql | 19 JUL 2026
