@@ -1,11 +1,13 @@
-CREATE   procedure [dbo].[RSP_KioskSalesSummary]
+CREATE OR ALTER   procedure [dbo].[RSP_KioskSalesSummary]
 --DECLARE
 @DIV VARCHAR(50) = '%',
 @DATE1 DATE = '1 JAN 1900',
 @DATE2 DATE = '1 JAN 1900',
 @MGroup VARCHAR(100) = ''
 AS
---SELECT @DATE1 = '01 MAR 2026', @DATE2 = '1 APR 2026', @MGroup = 'Pepe Pizza'
+
+--SELECT @div=N'BUD',@Date1='2026-11-16 00:00:00.114936712',@Date2='2026-11-24 00:00:00.114936264',@MGROUP=N''
+
 IF @DATE1 < '1 JAN 2000'
 BEGIN
 	SET @DATE2 = GETDATE()
@@ -31,10 +33,6 @@ JOIN vwItemHeirarchy MM WITH (NOLOCK) ON P.MCODE = MM.MCODE
 WHERE 
     M.DIVISION LIKE @DIV 
     AND IIF(@DAYEND = 0 , M.TRNDATE , M.TRN_DATE) BETWEEN @DATE1 AND @DATE2 
-    AND MM.[Main Group] = @MGroup
+    AND (ISNULL(@MGroup,'') = '' OR MM.[Main Group] = @MGroup)
 GROUP BY 
     MM.DESCA, MM.MENUCODE
-
-
-GO
-

@@ -33,12 +33,8 @@ JOIN vwItemHeirarchy MM WITH (NOLOCK) ON P.MCODE = MM.MCODE
 WHERE 
     M.DIVISION LIKE @DIV 
     AND IIF(@DAYEND = 0 , M.TRNDATE , M.TRN_DATE) BETWEEN @DATE1 AND @DATE2 
-    AND MM.[Main Group] = @MGroup
+    AND (ISNULL(@MGroup,'') = '' OR MM.[Main Group] = @MGroup)
 GROUP BY 
     IIF(@DAYEND = 0 , M.TRNDATE , M.TRN_DATE),
     M.VCHRNO,
     M.VoucherType,MENUCODE, DESCA;
-
-
-GO
-
